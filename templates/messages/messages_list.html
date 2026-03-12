@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Mensajes{% endblock %}
+
+{% block content %}
+<h2>Mensajes Recibidos</h2>
+<a class="btn btn-primary mb-3" href="{% url 'send_message' %}">Enviar Mensaje</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>De</th>
+            <th>Texto</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in messages %}
+        <tr>
+            <td>{{ msg.sender.username }}</td>
+            <td>{{ msg.text }}</td>
+            <td>{{ msg.timestamp }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No tienes mensajes.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

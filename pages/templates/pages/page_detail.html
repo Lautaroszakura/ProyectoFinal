@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ page.title }}</h2>
+<p>{{ page.content }}</p>
+<p><strong>Autor:</strong> {{ page.user.username }}</p>
+<p><strong>Creado:</strong> {{ page.created_at }}</p>
+<p><strong>Última actualización:</strong> {{ page.updated_at }}</p>
+<a class="btn btn-secondary" href="{% url 'pages_list' %}">Volver a la lista</a>
+{% endblock %}  
